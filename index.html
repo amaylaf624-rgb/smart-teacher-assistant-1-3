@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مساعد المعلم الذكي — الصفوف الأولية (1–3)</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --amber: #b45309;
+      --amber-light: #fffbeb;
+      --rose: #be123c;
+      --rose-light: #fff1f2;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      color: #fff;
+      padding: 22px 18px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.55rem; }
+    header p { margin: 0 0 12px; font-size: 0.94rem; opacity: 0.95; }
+    .pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin: 2px;
+      font-size: 0.82rem;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    h2 { margin: 0 0 12px; color: var(--primary); font-size: 1.15rem; }
+    label { display: block; font-weight: 600; margin: 10px 0 5px; font-size: 0.9rem; }
+    select, input, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    textarea { min-height: 85px; }
+    button {
+      margin-top: 12px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .out-box {
+      background: var(--accent-light);
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+      white-space: pre-line;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>مساعد المعلم الذكي — الصفوف الأولية (1–3)</h1>
+    <p>أداة تعليمية تفاعلية لتبسيط الدروس، وتغطية مهارات الوعي الصوتي، وتوليد أنشطة ووسائل صفية ومنزلية</p>
+    <div>
+      <span class="pill">الصفوف الأولية (1–3)</span>
+      <span class="pill">11 مهارة وعي صوتي</span>
+      <span class="pill">يعمل محلياً بالكامل</span>
+    </div>
+  </header>
+  <main class="container">
+    <section class="card">
+      <h2>إعداد النشاط والوعي الصوتي</h2>
+      <label for="grade">الصف الدراسي</label>
+      <select id="grade">
+        <option>الصف الأول الأساسي</option>
+        <option>الصف الثاني الأساسي</option>
+        <option>الصف الثالث الأساسي</option>
+      </select>
+      <label for="skill">مهارة الوعي الصوتي</label>
+      <select id="skill">
+        <option>العزل الصوتي</option>
+        <option>الحذف الصوتي</option>
+        <option>الإضافة الصوتية</option>
+        <option>الإبدال الصوتي</option>
+        <option>التقطيع الصوتي</option>
+        <option>الدمج (المزج) الصوتي</option>
+        <option>النطق الصوتي</option>
+        <option>التمييز الصوتي</option>
+        <option>رصد المقطع والقافية</option>
+        <option>التصنيف الصوتي</option>
+        <option>التركيب الصوتي</option>
+      </select>
+      <label for="topic">عنوان الدرس أو الكلمات</label>
+      <textarea id="topic" placeholder="مثال: حرف السين — سمك، سحاب، شمس، جرس"></textarea>
+      <button type="button" onclick="buildPlan()">توليد الخطة والوسائل</button>
+      <div id="result" class="out-box">اختر الصف والمهارة وأدخل الكلمات أو الدرس ثم اضغط «توليد الخطة والوسائل».</div>
+    </section>
+  </main>
+  <script>
+    function buildPlan() {
+      const grade = document.getElementById("grade").value;
+      const skill = document.getElementById("skill").value;
+      const topic = document.getElementById("topic").value.trim() || "مفردات الصفوف الأولية";
+      document.getElementById("result").textContent =
+        `المشروع: مساعد المعلم الذكي — الصفوف الأولية (1–3)\n` +
+        `الصف: ${grade} | المهارة: ${skill}\n` +
+        `المحتوى: ${topic}\n` +
+        `• تبسيط اللغة: عرض الفكرة بلغة واضحة وجمل قصيرة تناسب المرحلة المبكرة.\n` +
+        `• نشاط صفي ووسيلة محلية: تطبيق (${skill}) ببطاقات أو أغطية وحصى مع مراعاة الفروق الفردية.\n` +
+        `• دعم أسري: لعبة قصيرة لمدة دقيقتين في المنزل مع الأسرة.`;
+    }
+  </script>
+</body>
+</html>
